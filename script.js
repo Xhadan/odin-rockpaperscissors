@@ -16,17 +16,17 @@ const getComputerChoice = () => {
 
 };
 
-const getHumanChoice = () => {
+// const getHumanChoice = () => {
  
-    let userInput = prompt("Please enter your choice (rock, paper, or scissors)");
-    userInput = userInput.toLowerCase();
+//     let userInput = prompt("Please enter your choice (rock, paper, or scissors)");
+//     userInput = userInput.toLowerCase();
 
-    while (userInput !== "rock" && userInput !== "paper" && userInput !== "scissors") {
-        userInput = prompt("Invalid choice. Please enter rock, paper, or scissors:");
-    }
+//     while (userInput !== "rock" && userInput !== "paper" && userInput !== "scissors") {
+//         userInput = prompt("Invalid choice. Please enter rock, paper, or scissors:");
+//     }
 
-    return userInput;
-}
+//     return userInput;
+// }
 
 const playRound = (computerChoice, userChoice) => {
 
@@ -75,29 +75,46 @@ const playRound = (computerChoice, userChoice) => {
 
 }
 
-const playGame = () => {
-    for (let i=0; i<5; i++){
-        const computerChoice = getComputerChoice();
-        const userChoice = getHumanChoice();
-        const roundResult = playRound(computerChoice, userChoice);
-        console.log(roundResult);
-    }
+// const playGame = () => {
+    
+//         const computerChoice = getComputerChoice();
+//         const userChoice = getHumanChoice();
+//         const roundResult = playRound(computerChoice, userChoice);
+//         console.log(roundResult);
 
-   if (humanScore > computerScore) {
-        console.log(`🎉 You won the game with a score of ${humanScore} to ${computerScore}!`);
-    } else if (computerScore > humanScore) {
-        console.log(`😭 The computer won with a score of ${computerScore} to ${humanScore}. Better luck next time!`);
-    } else {
-        console.log(`🤝 The game is a tie!`);
-    }
+//    if (humanScore > computerScore) {
+//         console.log(`🎉 You won the game with a score of ${humanScore} to ${computerScore}!`);
+//     } else if (computerScore > humanScore) {
+//         console.log(`😭 The computer won with a score of ${computerScore} to ${humanScore}. Better luck next time!`);
+//     } else {
+//         console.log(`🤝 The game is a tie!`);
+//     }
 
-};
-
-humanScore = 0;
-computerScore = 0; //resets the score to zero before next game
-
-playGame();
-playGame();
+// };
 
 
+// humanScore = 0;
+// computerScore = 0; //resets the score to zero before next game
+
+// playGame();
+// playGame();
+const buttons = document.querySelectorAll('.choice');
+const resultsDiv = document.querySelector('#results');
+
+buttons.forEach(button => {
+ button.addEventListener("click", () => {
+     const playerSelection = button.textContent.toLowerCase();
+     const computerSelection = getComputerChoice();
+     const roundResult = playRound(playerSelection, computerSelection);
+
+     console.log(`player selected ${playerSelection} and computer selected ${computerSelection}`);
+     console.log(roundResult)
+
+    
+    resultsDiv.textContent = `${roundResult} Current Score: Human ${humanScore}, Computer ${computerScore}`;
+
+     
+});
+});
+ 
 
